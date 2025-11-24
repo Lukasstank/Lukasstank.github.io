@@ -128,76 +128,6 @@
             text-decoration: underline;
         }
 
-        /* CHATBOT BUTTON */
-        .chatbot-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #2ecc71 0%, #3498db 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
-            z-index: 999;
-            transition: all 0.3s ease;
-        }
-
-        .chatbot-toggle:hover {
-            transform: scale(1.1);
-            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.6);
-        }
-
-        .chatbot-toggle span {
-            color: white;
-            font-size: 2.5rem;
-        }
-
-        /* CHATBOT WIDGET */
-        #chatbot-widget {
-            position: fixed;
-            bottom: 120px;
-            right: 30px;
-            width: 380px;
-            height: 550px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 1000;
-        }
-
-        #chatbot-widget.active {
-            display: flex;
-        }
-
-        .chatbot-header {
-            background: linear-gradient(135deg, #2ecc71 0%, #3498db 100%);
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .chatbot-body {
-            flex: 1;
-            padding: 1.5rem;
-            overflow-y: auto;
-            background: #f8f9fa;
-        }
-
-        .chatbot-placeholder {
-            text-align: center;
-            padding: 2rem;
-            color: #999;
-        }
-
         footer {
             background: #2c3e50;
             color: white;
@@ -217,18 +147,6 @@
 
             .about-section h2 {
                 font-size: 2rem;
-            }
-
-            #chatbot-widget {
-                width: calc(100% - 40px);
-                right: 20px;
-                height: 70vh;
-                bottom: 100px;
-            }
-
-            .chatbot-toggle {
-                width: 60px;
-                height: 60px;
             }
         }
     </style>
@@ -310,50 +228,15 @@
         <p>&copy; 2025 Lukas Stankevicius. All rights reserved.</p>
     </footer>
 
-    <!-- CHATBOT TOGGLE BUTTON -->
-    <div class="chatbot-toggle" onclick="toggleChatbot()" title="Chat with me!">
-        <span>💬</span>
-    </div>
-
-    <!-- CHATBOT WIDGET -->
-    <div id="chatbot-widget">
-        <div class="chatbot-header">
-            Chat with Lukas
-        </div>
-        <div class="chatbot-body">
-            <div class="chatbot-placeholder">
-                <!-- 
-                    ============================================
-                    PASTE YOUR CHATBOT EMBED CODE HERE
-                    ============================================
-                    
-                    Replace this entire section with your chatbot code
-                    Most chatbot services provide code like:
-                    <script src="your-chatbot-url.js"></script>
-                    or
-                    <iframe src="your-chatbot-iframe-url"></iframe>
-                -->
-                <p>👋 Your chatbot will appear here</p>
-                <p style="font-size: 0.9rem; margin-top: 1rem;">Paste your chatbot embed code in this section</p>
-            </div>
-        </div>
-    </div>
-
     <script>
-        function toggleChatbot() {
-            const widget = document.getElementById('chatbot-widget');
-            widget.classList.toggle('active');
-        }
-
-        // Close chatbot when clicking outside
-        document.addEventListener('click', function(event) {
-            const widget = document.getElementById('chatbot-widget');
-            const toggle = document.querySelector('.chatbot-toggle');
-            
-            if (!widget.contains(event.target) && !toggle.contains(event.target)) {
-                widget.classList.remove('active');
-            }
-        });
+        window.project_id = "b8de1201b0b44cbd9602f9";
+        window.frame_type = "widget";
     </script>
+    <script
+        src="https://app.getodin.ai/loader.min.js"
+        project_id="b8de1201b0b44cbd9602f9"
+        frame_type="widget"
+        defer
+    ></script>
 </body>
 </html>

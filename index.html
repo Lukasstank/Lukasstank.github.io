@@ -227,6 +227,15 @@
     <footer>
         <p>&copy; 2025 Lukas Stankevicius. All rights reserved.</p>
     </footer>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            for (let key in localStorage) {
+                if (key.toLowerCase().includes("odin")) {
+                    localStorage.removeItem(key);
+                }
+            }
+        });
+    </script>
 
     <script>
         window.project_id = "b8de1201b0b44cbd9602f9";
